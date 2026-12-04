@@ -21,3 +21,6 @@ app.post("/add-to-contacts", (req, res)=>{
 app.get("/log-in", (req,res)=>{
     res.send("Logeando")
 })
+app.post("/edit-post", (req,res)=>{
+    res.send("Post editado")
+})
