@@ -12,3 +12,6 @@ app.listen(3000)
 app.get("/", (req, res)=>{
     res.send("Its working")
 })
+app.post("/new-user", (req,res)=>{
+    res.send("Nuevo usuario")
+})
