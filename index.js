@@ -15,3 +15,6 @@ app.get("/", (req, res)=>{
 app.post("/new-user", (req,res)=>{
     res.send("Nuevo usuario")
 })
+app.post("/add-to-contacts", (req, res)=>{
+    res.send("Nuevo amigo")
+})
