@@ -1,0 +1,14 @@
+import e from "express"
+import cors from "cors"
+import dotenv from "dotenv"
+import {MongoClient} from "mongodb"
+
+dotenv.config()
+
+const app = e()
+
+app.listen(3000)
+
+app.get("/", (req, res)=>{
+    res.send("Its working")
+})
