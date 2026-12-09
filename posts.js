@@ -3,7 +3,13 @@ import { ObjectId } from "mongodb"
 
 const router = Router()
 
+router.get("/all", async (req, res) => {
+    let db = req.app.locals.db
 
+    let response = await db.collection("posts").find().sort({postDate: -1}).limit(20).toArray()
+
+    res.send(response)
+})
 
 router.post("/new", async (req, res) => {
     let db = req.app.locals.db
@@ -42,7 +48,7 @@ router.put("/edit", async (req, res) => {
 router.delete("/delete", async (req, res) => {
     let db = req.app.locals.db
 
-    let response = await db.collection("posts").deleteOne({_id: new ObjectId(req.body._id)})
+    let response = await db.collection("posts").deleteOne({ _id: new ObjectId(req.body._id) })
 
     res.send(response)
 })
