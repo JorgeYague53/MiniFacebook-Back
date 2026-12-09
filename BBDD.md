@@ -5,8 +5,6 @@ let usuarios = [
         email: "",
         password: "",
         profilePhoto: "",
-        posts: [{}],
-        online: true,
     }
 ]
 
@@ -28,3 +26,18 @@ let comments = [
                 date: "",
             }
         ]
+
+let followers =[
+            {
+                followedId: "Marta",
+                followerId: "Jorge" 
+            },
+            {
+                followedId: "Marta",
+                followerId: "Hugo" 
+            }
+]
+let onlineUsers = [
+        id1,
+        id2
+]
