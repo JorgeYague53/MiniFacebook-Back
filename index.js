@@ -31,4 +31,6 @@ app.post("/add-to-contacts", (req, res)=>{
 app.get("/log-in", (req,res)=>{
     res.send("Logeando")
 })
-
+app.delete("/delete-account", (req,res)=>{
+    res.send("Perfil eliminado")
+})
