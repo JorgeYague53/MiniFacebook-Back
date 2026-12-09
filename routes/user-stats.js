@@ -37,4 +37,12 @@ router.get("/followers", async (req, res) => {
     res.send(response)
 })
 
+router.get("/followings", async (req, res) => {
+    let db = req.app.locals.db
+
+    let response = await db.collection("followers").find({followerUsername: req.body.followerUsername}).toArray()
+
+    res.send(response)
+})
+
 export default router
