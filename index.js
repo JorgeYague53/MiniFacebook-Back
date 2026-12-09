@@ -34,3 +34,6 @@ app.get("/log-in", (req,res)=>{
 app.delete("/delete-account", (req,res)=>{
     res.send("Perfil eliminado")
 })
+app.delete("/unfollow", (req,res)=>{
+    res.send("Dejastes de seguir al usuario")
+})
