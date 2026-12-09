@@ -6,8 +6,12 @@ import {MongoClient} from "mongodb"
 dotenv.config()
 
 const app = e()
-
+app.use(cors())
+app.use(e.urlencoded({extended: false}))
+app.use(e.json())
 app.listen(3000)
+
+
 
 app.get("/", (req, res)=>{
     res.send("Its working")
