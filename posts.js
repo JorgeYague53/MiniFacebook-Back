@@ -40,8 +40,11 @@ router.put("/edit", async (req, res) => {
 })
 
 router.delete("/delete", async (req, res) => {
-    res.send("Post editado")
-})
+    let db = req.app.locals.db
 
+    let response = await db.collection("posts").deleteOne({_id: new ObjectId(req.body._id)})
+
+    res.send(response)
+})
 
 export default router
