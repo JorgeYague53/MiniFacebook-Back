@@ -1,7 +1,8 @@
 import e from "express"
 import cors from "cors"
 import dotenv from "dotenv"
-import posts from "./posts.js"
+import posts from "./routes/posts.js"
+import usersStats from "./routes/users-stats.js"
 import users from "./users.js"
 import { connectDb } from "./db.js"
 
@@ -16,6 +17,7 @@ app.listen(3000)
 app.locals.db = await connectDb()
 
 app.use("/posts", posts)
+app.use("/users-stats", usersStats)
 app.use("/users", users)
 
 
