@@ -29,6 +29,12 @@ router.delete("/unfollow", async (req, res) => {
     res.send(response)
 })
 
+router.get("/followers", async (req, res) => {
+    let db = req.app.locals.db
 
+    let response = await db.collection("followers").find({followedUsername: req.body.followedUsername}).toArray()
+
+    res.send(response)
+})
 
 export default router
