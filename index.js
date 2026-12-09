@@ -34,9 +34,9 @@ app.post("/add-to-contacts", (req, res)=>{
 app.get("/log-in", (req,res)=>{
     res.send("Logeando")
 })
-app.delete("/delete-account", (req,res)=>{
-    res.send("Perfil eliminado")
-})
+// app.delete("/delete-account", (req,res)=>{
+//     res.send("Perfil eliminado")
+// })
 app.delete("/unfollow", (req,res)=>{
     res.send("Dejastes de seguir al usuario")
 })

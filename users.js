@@ -1,4 +1,5 @@
 import { Router } from "express"
+import { ObjectId } from "mongodb"
 
 const router = Router()
 
@@ -17,5 +18,15 @@ router.post("/new", async (req, res) => {
 
     res.send(response)
 })
+router.delete("/delete-account", async (req, res) => {
+    let db = req.app.locals.db
+
+    let response = await db.collection("usuarios").deleteOne({ _id: new ObjectId(req.body._id)})
+
+    res.send(response)
+})
+
 
 export default router
+
+// id test "6b19598adfcd1f10d442a747"
