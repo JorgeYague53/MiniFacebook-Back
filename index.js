@@ -1,8 +1,9 @@
 import e from "express"
 import cors from "cors"
 import dotenv from "dotenv"
-import posts from "./posts.js"
 import account from "./account.js"
+import posts from "./routes/posts.js"
+import userStats from "./routes/user-stats.js"
 import { connectDb } from "./db.js"
 
 dotenv.config()
@@ -17,6 +18,7 @@ app.locals.db = await connectDb()
 
 app.use("/posts", posts)
 app.use("/account", account)
+app.use("/user", userStats)
 
 
 
