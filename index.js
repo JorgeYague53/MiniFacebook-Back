@@ -1,7 +1,7 @@
 import e from "express"
 import cors from "cors"
 import dotenv from "dotenv"
-import account from "./account.js"
+import account from "./routes/account.js"
 import posts from "./routes/posts.js"
 import userStats from "./routes/user-stats.js"
 import { connectDb } from "./db.js"
