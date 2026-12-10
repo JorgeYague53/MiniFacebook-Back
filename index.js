@@ -2,7 +2,7 @@ import e from "express"
 import cors from "cors"
 import dotenv from "dotenv"
 import posts from "./posts.js"
-import users from "./users.js"
+import account from "./account.js"
 import { connectDb } from "./db.js"
 
 dotenv.config()
@@ -16,7 +16,7 @@ app.listen(3000)
 app.locals.db = await connectDb()
 
 app.use("/posts", posts)
-app.use("/users", users)
+app.use("/account", account)
 
 
 
@@ -24,19 +24,14 @@ app.use("/users", users)
 app.get("/", (req, res)=>{
     res.send("Its working")
 })
-// app.post("/new-user", (req,res)=>{
 
-//     res.send("Nuevo usuario")
-// })
 app.post("/add-to-contacts", (req, res)=>{
     res.send("Nuevo amigo")
 })
 app.get("/log-in", (req,res)=>{
     res.send("Logeando")
 })
-// app.delete("/delete-account", (req,res)=>{
-//     res.send("Perfil eliminado")
-// })
+
 app.delete("/unfollow", (req,res)=>{
     res.send("Dejastes de seguir al usuario")
 })

@@ -10,7 +10,7 @@ router.post("/new", async (req, res) => {
     let newUser = {
         user: req.body.user,
         email: req.body.email,
-        password: req.body.password,
+        password: req.body.password,   //hasearlagit
         profilePhotoURL: "",
     }
 
@@ -18,7 +18,7 @@ router.post("/new", async (req, res) => {
 
     res.send(response)
 })
-router.delete("/delete-account", async (req, res) => {
+router.delete("/delete", async (req, res) => {
     let db = req.app.locals.db
 
     let response = await db.collection("usuarios").deleteOne({ _id: new ObjectId(req.body._id)})
