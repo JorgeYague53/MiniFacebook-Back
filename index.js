@@ -3,7 +3,7 @@ import cors from "cors"
 import dotenv from "dotenv"
 import account from "./routes/account.js"
 import posts from "./routes/posts.js"
-import userStats from "./routes/user-stats.js"
+import users from "./routes/users.js"
 import { connectDb } from "./db.js"
 
 
@@ -14,13 +14,13 @@ const app = e()
 app.use(cors())
 app.use(e.urlencoded({extended: false}))
 app.use(e.json())
-app.listen(3000)
+app.listen(PORT)
 
 app.locals.db = await connectDb()
 
 app.use("/posts", posts)
 app.use("/account", account)
-app.use("/user", userStats)
+app.use("/users", users)
 
 
 
