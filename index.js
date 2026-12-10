@@ -14,7 +14,7 @@ const app = e()
 app.use(cors())
 app.use(e.urlencoded({extended: false}))
 app.use(e.json())
-app.listen(PORT)
+app.listen(process.env.PORT)
 
 app.locals.db = await connectDb()
 
