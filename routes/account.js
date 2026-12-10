@@ -16,14 +16,14 @@ router.post("/new", async (req, res) => {
         profilePhotoURL: req.body.profilePhotoURL
        }
 
-    let response = await db.collection("usuarios").insertOne(newUser)
+    let response = await db.collection("users").insertOne(newUser)
 
     res.send(response)
 })
 router.delete("/delete", async (req, res) => {
     let db = req.app.locals.db
 
-    let response = await db.collection("usuarios").deleteOne({ _id: new ObjectId(req.body._id)})
+    let response = await db.collection("users").deleteOne({ _id: new ObjectId(req.body._id)})
 
     res.send(response)
 })
