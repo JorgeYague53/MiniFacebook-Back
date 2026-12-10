@@ -43,3 +43,12 @@ let onlineUsers = [
         id1,
         id2
 ]
+
+let chat = [
+    {
+        sender: ,
+        receiver: ,
+        message: ,
+        date: 
+    }
+]
