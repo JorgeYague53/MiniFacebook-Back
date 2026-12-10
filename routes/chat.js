@@ -4,14 +4,14 @@ import bcrypt from "bcrypt"
 
 const router = Router()
 
-router.get("/receive-message", async (req, res) => {
+router.post("/receive-message", async (req, res) => {
     let db = req.app.locals.db
 
     let response = await db.collection("chat").find(
         {
             $or: [
-                { sender: req.body.sender, receiver: req.body.receiver },
-                { sender: req.body.receiver, receiver: req.body.sender }
+                { sender: req.body.user1, receiver: req.body.user2 },
+                { sender: req.body.user2, receiver: req.body.user1 }
             ]
 
         }).toArray()
