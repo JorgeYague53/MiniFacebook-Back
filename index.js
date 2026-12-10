@@ -7,8 +7,6 @@ import users from "./routes/users.js"
 import chat from "./routes/chat.js"
 import { connectDb } from "./db.js"
 
-
-
 dotenv.config()
 
 const app = e()
@@ -29,15 +27,4 @@ app.use("/chat", chat)
 
 app.get("/", (req, res)=>{
     res.send("Its working")
-})
-
-app.post("/add-to-contacts", (req, res)=>{
-    res.send("Nuevo amigo")
-})
-app.get("/log-in", (req,res)=>{
-    res.send("Logeando")
-})
-
-app.delete("/unfollow", (req,res)=>{
-    res.send("Dejastes de seguir al usuario")
 })

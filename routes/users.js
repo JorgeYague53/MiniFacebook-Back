@@ -29,7 +29,7 @@ router.delete("/unfollow", async (req, res) => {
     res.send(response)
 })
 
-router.get("/followers", async (req, res) => {
+router.post("/followers", async (req, res) => {
     let db = req.app.locals.db
 
     let response = await db.collection("followers").find({followedUsername: req.body.followedUsername}).toArray()
@@ -37,7 +37,7 @@ router.get("/followers", async (req, res) => {
     res.send(response)
 })
 
-router.get("/followings", async (req, res) => {
+router.post("/followings", async (req, res) => {
     let db = req.app.locals.db
 
     let response = await db.collection("followers").find({followerUsername: req.body.followerUsername}).toArray()
