@@ -6,6 +6,8 @@ import posts from "./routes/posts.js"
 import userStats from "./routes/user-stats.js"
 import { connectDb } from "./db.js"
 
+
+
 dotenv.config()
 
 const app = e()

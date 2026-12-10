@@ -1,5 +1,7 @@
 import { Router } from "express"
 import { ObjectId } from "mongodb"
+import bcrypt from "bcrypt"
+
 
 const router = Router()
 
@@ -10,9 +12,9 @@ router.post("/new", async (req, res) => {
     let newUser = {
         user: req.body.user,
         email: req.body.email,
-        password: req.body.password,   //hasearlagit
-        profilePhotoURL: "",
-    }
+        password: bcrypt.hashSync(req.body.password, 10),   //hashear la contraseña
+        profilePhotoURL: req.body.profilePhotoURL
+       }
 
     let response = await db.collection("usuarios").insertOne(newUser)
 
