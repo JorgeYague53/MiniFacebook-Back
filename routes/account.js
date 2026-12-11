@@ -11,7 +11,7 @@ router.post("/new", async (req, res) => {
     let db = req.app.locals.db
     let newUser = {
         user:  req.body.user.toLowerCase(),
-        email: req.body.email,
+        email: req.body.email.toLowerCase(),
         password: bcrypt.hashSync(req.body.password, 10),  
         profilePhotoURL: req.body.profilePhotoURL
        }
@@ -27,7 +27,6 @@ router.delete("/delete", async (req, res) => {
 
     res.send(response)
 })
-
 router.post("/log-in", async (req, res) => {
     let db = req.app.locals.db
 
