@@ -10,9 +10,9 @@ const router = Router()
 router.post("/new", async (req, res) => {
     let db = req.app.locals.db
     let newUser = {
-        user: req.body.user,
+        user:  req.body.user.toLowerCase(),
         email: req.body.email,
-        password: bcrypt.hashSync(req.body.password, 10),   //hashear la contraseña
+        password: bcrypt.hashSync(req.body.password, 10),  
         profilePhotoURL: req.body.profilePhotoURL
        }
 
@@ -28,6 +28,17 @@ router.delete("/delete", async (req, res) => {
     res.send(response)
 })
 
+router.post("/log-in", async (req, res) => {
+    let db = req.app.locals.db
+
+    let user = await db.collection("users").findOne({$or: [{ email: req.body.loginIdentifier }, { user: req.body.loginIdentifier }]})
+console.log(user)
+    if (user && bcrypt.compareSync(req.body.password, user.password)) {
+        res.send({ success: true, user: { _id: user._id, user: user.user, email: user.email } })
+    } else {
+        res.status(401).send({ success: false, message: "Invalid credentials" })
+    }
+})
 
 export default router
 
