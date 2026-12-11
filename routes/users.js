@@ -47,7 +47,7 @@ router.post("/followings", async (req, res) => {
 
 router.get("/search", async (req, res) => {
     let db = req.app.locals.db
-    let response = await db.collection("users").find({ username: { $regex: req.query.username, $options: "i" } }).toArray()
+    let response = await db.collection("users").find({$or: [{ username: { $regex: req.query.username, $options: "i" } }, { name: { $regex: req.query.username, $options: "i" } }]}).toArray()
     res.send(response)
 })
 export default router
