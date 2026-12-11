@@ -10,7 +10,8 @@ const router = Router()
 router.post("/new", async (req, res) => {
     let db = req.app.locals.db
     let newUser = {
-        user:  req.body.user.toLowerCase(),
+        name: req.body.name,
+        username:  req.body.username.toLowerCase(),
         email: req.body.email.toLowerCase(),
         password: bcrypt.hashSync(req.body.password, 10),  
         profilePhotoURL: req.body.profilePhotoURL

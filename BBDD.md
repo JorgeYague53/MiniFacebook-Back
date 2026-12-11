@@ -1,7 +1,8 @@
 // Rellenar BBDD con:
 let usuarios = [
     {
-        user: "",
+        name: "",
+        username: "",
         email: "",
         password: "",
         profilePhoto: "",
