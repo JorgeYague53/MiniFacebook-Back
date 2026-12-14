@@ -3,7 +3,7 @@ import { ObjectId } from "mongodb"
 
 const router = Router()
 
-router.get("/all", async (req, res) => {
+router.get("/latest", async (req, res) => {
     let db = req.app.locals.db
 
     let response = await db.collection("posts").find().sort({postDate: -1}).limit(20).toArray()
