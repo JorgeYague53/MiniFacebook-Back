@@ -7,7 +7,7 @@ const router = Router()
 
 
 
-router.post("/new", async (req, res) => {
+router.post("/sign-up", async (req, res) => {
     let db = req.app.locals.db
     let newUser = {
         name: req.body.name,

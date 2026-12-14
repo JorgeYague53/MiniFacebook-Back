@@ -11,7 +11,7 @@ router.get("/all", async (req, res) => {
     res.send(response)
 })
 
-router.post("/new", async (req, res) => {
+router.post("/create", async (req, res) => {
     let db = req.app.locals.db
     let newPost = {
         ownerId: req.body.ownerId,
