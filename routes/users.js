@@ -50,4 +50,14 @@ router.get("/search", async (req, res) => {
     let response = await db.collection("users").find({$or: [{ username: { $regex: req.query.username, $options: "i" } }, { name: { $regex: req.query.username, $options: "i" } }]}).toArray()
     res.send(response)
 })
+
+router.get("/search-id/:id", async (req, res) => {
+    let db = req.app.locals.db
+    let response = await db.collection("users").findOne({_id: new ObjectId(req.params.id)})
+    console.log(response);
+    
+    res.send(response)
+})
+
+
 export default router
