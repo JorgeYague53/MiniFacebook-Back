@@ -5,6 +5,7 @@ import account from "./routes/account.js"
 import posts from "./routes/posts.js"
 import users from "./routes/users.js"
 import chat from "./routes/chat.js"
+import fakeData from "./routes/fake-data-endpoints.js"
 import { connectDb } from "./db.js"
 
 dotenv.config()
@@ -21,7 +22,7 @@ app.use("/posts", posts)
 app.use("/account", account)
 app.use("/users", users)
 app.use("/chat", chat)
-
+app.use("/fake-data", fakeData)
 
 
 

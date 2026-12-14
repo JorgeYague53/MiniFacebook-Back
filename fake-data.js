@@ -1,4 +1,4 @@
-let users = [
+export let users = [
     {
         name: "Lucía Fernández",
         username: "luciafernandez",
@@ -71,7 +71,7 @@ let users = [
     }
 ];
 
-let posts = [
+export let posts = [
     // Lucía Fernández
     {
         ownerUsername: "luciafernandez",
