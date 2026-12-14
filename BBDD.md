@@ -5,7 +5,7 @@ let usuarios = [
         username: "",
         email: "",
         password: "",
-        profilePhoto: "",
+        profilePhotoURL: "",
     }
 ]
 
