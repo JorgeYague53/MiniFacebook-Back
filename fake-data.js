@@ -75,7 +75,7 @@ export let posts = [
     // Lucía Fernández
     {
         ownerUsername: "luciafernandez",
-        postDate: new Date("2026-12-01"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post01/800/600",
             text: "Un paseo por la naturaleza para desconectar de todo."
@@ -83,7 +83,7 @@ export let posts = [
     },
     {
         ownerUsername: "luciafernandez",
-        postDate: new Date("2026-12-03"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post02/800/600",
             text: "Mi pequeño rincón favorito de la ciudad."
@@ -91,7 +91,7 @@ export let posts = [
     },
     {
         ownerUsername: "luciafernandez",
-        postDate: new Date("2026-12-08"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post03/800/600",
             text: "Nunca hay demasiados libros en una estantería."
@@ -99,7 +99,7 @@ export let posts = [
     },
     {
         ownerUsername: "luciafernandez",
-        postDate: new Date("2026-12-12"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post04/800/600",
             text: "Los pequeños momentos son los que cuentan."
@@ -109,7 +109,7 @@ export let posts = [
     // Daniel Martín
     {
         ownerUsername: "danielmartin",
-        postDate: new Date("2026-12-02"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post05/800/600",
             text: "Probando una receta nueva. ¡Ha salido genial!"
@@ -117,7 +117,7 @@ export let posts = [
     },
     {
         ownerUsername: "danielmartin",
-        postDate: new Date("2026-12-05"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post06/800/600",
             text: "Un poco de música para terminar el día."
@@ -125,7 +125,7 @@ export let posts = [
     },
     {
         ownerUsername: "danielmartin",
-        postDate: new Date("2026-12-09"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post07/800/600",
             text: "Descubriendo nuevos lugares este fin de semana."
@@ -135,7 +135,7 @@ export let posts = [
     // Claudia Romero
     {
         ownerUsername: "claudia_r",
-        postDate: new Date("2026-12-01"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post08/800/600",
             text: "El arte está en todas partes si sabes dónde mirar."
@@ -143,7 +143,7 @@ export let posts = [
     },
     {
         ownerUsername: "claudia_r",
-        postDate: new Date("2026-12-04"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post09/800/600",
             text: "Una tarde dedicada a pintar y experimentar."
@@ -151,7 +151,7 @@ export let posts = [
     },
     {
         ownerUsername: "claudia_r",
-        postDate: new Date("2026-12-10"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post10/800/600",
             text: "Inspiración para mi próximo proyecto creativo."
@@ -159,7 +159,7 @@ export let posts = [
     },
     {
         ownerUsername: "claudia_r",
-        postDate: new Date("2026-12-13"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post11/800/600",
             text: "Los colores de este paisaje son increíbles."
@@ -169,7 +169,7 @@ export let posts = [
     // Álvaro Sánchez
     {
         ownerUsername: "alvarosanchez",
-        postDate: new Date("2026-12-02"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post12/800/600",
             text: "Entrenamiento terminado. ¡A por la siguiente semana!"
@@ -177,7 +177,7 @@ export let posts = [
     },
     {
         ownerUsername: "alvarosanchez",
-        postDate: new Date("2026-12-06"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post13/800/600",
             text: "Unas vistas que merecen una fotografía."
@@ -185,7 +185,7 @@ export let posts = [
     },
     {
         ownerUsername: "alvarosanchez",
-        postDate: new Date("2026-12-11"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post14/800/600",
             text: "Día de aventuras y nuevas experiencias."
@@ -195,7 +195,7 @@ export let posts = [
     // Elena Torres
     {
         ownerUsername: "elenatorres",
-        postDate: new Date("2026-12-01"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post15/800/600",
             text: "Un desayuno tranquilo para empezar bien el día."
@@ -203,7 +203,7 @@ export let posts = [
     },
     {
         ownerUsername: "elenatorres",
-        postDate: new Date("2026-12-04"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post16/800/600",
             text: "Mi nueva planta ya tiene un lugar en casa."
@@ -211,7 +211,7 @@ export let posts = [
     },
     {
         ownerUsername: "elenatorres",
-        postDate: new Date("2026-12-07"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post17/800/600",
             text: "Un atardecer precioso para recordar."
@@ -221,7 +221,7 @@ export let posts = [
     // Marcos López
     {
         ownerUsername: "marcoslopez",
-        postDate: new Date("2026-12-03"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post18/800/600",
             text: "Explorando nuevos videojuegos este mes."
@@ -229,7 +229,7 @@ export let posts = [
     },
     {
         ownerUsername: "marcoslopez",
-        postDate: new Date("2026-12-06"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post19/800/600",
             text: "Por fin he terminado ese proyecto que tenía pendiente."
@@ -237,7 +237,7 @@ export let posts = [
     },
     {
         ownerUsername: "marcoslopez",
-        postDate: new Date("2026-12-12"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post20/800/600",
             text: "Un fin de semana de descanso y películas."
@@ -247,7 +247,7 @@ export let posts = [
     // Paula García
     {
         ownerUsername: "paulagarcia",
-        postDate: new Date("2026-12-02"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post21/800/600",
             text: "Flores frescas para darle un poco de color a la semana."
@@ -255,7 +255,7 @@ export let posts = [
     },
     {
         ownerUsername: "paulagarcia",
-        postDate: new Date("2026-12-05"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post22/800/600",
             text: "Una cafetería nueva que merece la pena visitar."
@@ -263,7 +263,7 @@ export let posts = [
     },
     {
         ownerUsername: "paulagarcia",
-        postDate: new Date("2026-12-09"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post23/800/600",
             text: "Coleccionando recuerdos de cada viaje."
@@ -271,7 +271,7 @@ export let posts = [
     },
     {
         ownerUsername: "paulagarcia",
-        postDate: new Date("2026-12-13"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post24/800/600",
             text: "Domingo de lectura, café y tranquilidad."
@@ -281,7 +281,7 @@ export let posts = [
     // Hugo Moreno
     {
         ownerUsername: "hugomoreno",
-        postDate: new Date("2026-12-01"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post25/800/600",
             text: "La montaña siempre es una buena idea."
@@ -289,7 +289,7 @@ export let posts = [
     },
     {
         ownerUsername: "hugomoreno",
-        postDate: new Date("2026-12-08"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post26/800/600",
             text: "Probando mi nueva cámara."
@@ -297,7 +297,7 @@ export let posts = [
     },
     {
         ownerUsername: "hugomoreno",
-        postDate: new Date("2026-12-11"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post27/800/600",
             text: "No hay nada como una escapada improvisada."
@@ -307,7 +307,7 @@ export let posts = [
     // Sara Jiménez
     {
         ownerUsername: "sarajimenez",
-        postDate: new Date("2026-12-03"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post28/800/600",
             text: "Mi último descubrimiento musical."
@@ -315,7 +315,7 @@ export let posts = [
     },
     {
         ownerUsername: "sarajimenez",
-        postDate: new Date("2026-12-07"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post29/800/600",
             text: "Un poco de inspiración para empezar algo nuevo."
@@ -323,7 +323,7 @@ export let posts = [
     },
     {
         ownerUsername: "sarajimenez",
-        postDate: new Date("2026-12-10"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post30/800/600",
             text: "Hoy toca disfrutar de las pequeñas cosas."
@@ -333,7 +333,7 @@ export let posts = [
     // Adrián Ruiz
     {
         ownerUsername: "adrianruiz",
-        postDate: new Date("2026-12-05"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post31/800/600",
             text: "Una buena conversación siempre mejora el día."
@@ -341,7 +341,7 @@ export let posts = [
     },
     {
         ownerUsername: "adrianruiz",
-        postDate: new Date("2026-12-12"),
+        postDate: new Date().getTime()-parseInt(Math.random()*10000),
         content: {
             imgUrl: "https://picsum.photos/seed/post32/800/600",
             text: "Cerrando la semana con nuevas ideas y objetivos."
