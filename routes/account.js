@@ -31,10 +31,10 @@ router.delete("/delete", async (req, res) => {
 router.post("/log-in", async (req, res) => {
     let db = req.app.locals.db
 
-    let user = await db.collection("users").findOne({$or: [{ email: req.body.loginIdentifier }, { user: req.body.loginIdentifier }]})
+    let user = await db.collection("users").findOne({$or: [{ email: req.body.loginIdentifier }, { username: req.body.loginIdentifier }]})
 console.log(user)
     if (user && bcrypt.compareSync(req.body.password, user.password)) {
-        res.send({ success: true, user: { _id: user._id, user: user.user, email: user.email } })
+        res.send({ success: true, user: { _id: user._id, username: user.username, email: user.email } })
     } else {
         res.status(401).send({ success: false, message: "Invalid credentials" })
     }
