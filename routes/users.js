@@ -54,7 +54,6 @@ router.get("/search", async (req, res) => {
 router.get("/search-id/:id", async (req, res) => {
     let db = req.app.locals.db
     let response = await db.collection("users").findOne({_id: new ObjectId(req.params.id)})
-    console.log(response);
     
     res.send(response)
 })

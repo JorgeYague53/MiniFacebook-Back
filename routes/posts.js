@@ -7,11 +7,11 @@ router.get("/latest", async (req, res) => {
     let db = req.app.locals.db
 
     let response = await db.collection("posts").find().sort({postDate: -1}).limit(20).toArray()
-
+    
     res.send(response)
 })
 
-router.post("/create", async (req, res) => {
+router.post("/create", async (req, res) => {    
     let db = req.app.locals.db
     let newPost = {
         ownerId: req.body.ownerId,
@@ -20,7 +20,7 @@ router.post("/create", async (req, res) => {
             imgUrl: req.body.content.imgUrl,
             text: req.body.content.text,
         }
-    }
+    }    
 
     let response = await db.collection("posts").insertOne(newPost)
 

@@ -9,7 +9,6 @@ const router = Router()
 router.post("/users", async (req, res) => {
     let db = req.app.locals.db
     users.forEach(u => {
-        console.log(u)
         u.password =  bcrypt.hashSync(u.password, 10)
     })
     let response = await db.collection("users").insertMany(users)
