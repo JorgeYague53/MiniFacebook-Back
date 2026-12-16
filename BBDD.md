@@ -45,7 +45,7 @@ let onlineUsers = [
         id2
 ]
 
-let chat = [
+let messages = [
     {
         sender: ,
         receiver: ,

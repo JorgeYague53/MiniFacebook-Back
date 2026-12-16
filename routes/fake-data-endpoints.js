@@ -4,19 +4,29 @@ import bcrypt from "bcrypt"
 
 const router = Router()
 
-router.post("/users", async (req, res) => {
+let username = "hugomoreno"
+
+router.post("/create", async (req, res) => {
     let db = req.app.locals.db
-    users.forEach(u => {
+
+    await createUsers(db)
+    await createPosts(db)
+    await createFollowers(db)
+    await createChats(db)
+
+    res.send("Datos creados")
+})
+
+async function createUsers(db) {
+     users.forEach(u => {
         u.password =  bcrypt.hashSync(u.password, 10)
     })
     await db.collection("users").deleteMany({})
-    let response = await db.collection("users").insertMany(users)
-    res.send(response)
-})
 
-router.post("/posts", async (req, res) => {
-    let db = req.app.locals.db
+    return await db.collection("users").insertMany(users)
+}
 
+async function createPosts(db) {
     let postsWithOwnerId = [];
     await db.collection("posts").deleteMany({})
 
@@ -38,24 +48,31 @@ router.post("/posts", async (req, res) => {
         });
     }
 
-    let result = await db.collection("posts").insertMany(postsWithOwnerId);
+    return await db.collection("posts").insertMany(postsWithOwnerId);
+}
 
-    res.send(result)
-});
-
-router.post("/followers", async (req, res) => {
-    let db = req.app.locals.db
+async function createFollowers(db) {
     await db.collection("followers").deleteMany({})
-    let user = await db.collection("users").findOne({username: "hugomoreno"});
+    let user = await db.collection("users").findOne({username: username});
     followers.forEach(follower => {
         follower.followedId = user._id
     })
     
-    let response = await db.collection("followers").insertMany(followers)
+    return await db.collection("followers").insertMany(followers)
+}
 
-    res.send(response)
-})
+async function createChats(db) {
+    await db.collection("chats").deleteMany({})
 
+    let user = await db.collection("users").findOne({username: username});
 
+    let followers = await db.collection("followers").find({followedUsername: username}).toArray();
+
+    let chats = followers.map(follower => {
+        return {user1Id: user._id, user2Id: follower._id}
+    })
+    
+    return await db.collection("chats").insertMany(chats)
+}
 
 export default router
