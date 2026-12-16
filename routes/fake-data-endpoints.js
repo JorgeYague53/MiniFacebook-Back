@@ -1,6 +1,5 @@
 import { Router } from "express"
-import { users } from "../fake-data.js"
-import { posts } from "../fake-data.js"
+import { followers, users, posts } from "../fake-data.js"
 import bcrypt from "bcrypt"
 
 const router = Router()
@@ -43,5 +42,20 @@ router.post("/posts", async (req, res) => {
 
     res.send(result)
 });
+
+router.post("/followers", async (req, res) => {
+    let db = req.app.locals.db
+    await db.collection("followers").deleteMany({})
+    let user = await db.collection("users").findOne({username: "hugomoreno"});
+    followers.forEach(follower => {
+        follower.followedId = user._id
+    })
+    
+    let response = await db.collection("followers").insertMany(followers)
+
+    res.send(response)
+})
+
+
 
 export default router

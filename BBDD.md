@@ -30,10 +30,10 @@ let comments = [
 
 let followers =[
             {
-                followedId: "Marta",
+                followedId: "",
                 followedName: "",
                 followedUsername: "", 
-                followerId: "Jorge",
+                followerId: "",
                 followerName: "",
                 followerUsername: "",
                 followerImgUrl: ""

@@ -348,3 +348,60 @@ export let posts = [
         }
     }
 ];
+
+export let followers = [
+    {
+        followedId: "",
+        followedName: "Hugo Moreno",
+        followedUsername: "hugomoreno",
+        followerId: "luciafernandez",
+        followerName: "Lucía Fernández",
+        followerUsername: "luciafernandez",
+        followerImgUrl: "https://i.pravatar.cc/150?img=47"
+    },
+    {
+        followedId: "",
+        followedName: "Hugo Moreno",
+        followedUsername: "hugomoreno",
+        followerId: "danielmartin",
+        followerName: "Daniel Martín",
+        followerUsername: "danielmartin",
+        followerImgUrl: "https://i.pravatar.cc/150?img=12"
+    },
+    {
+        followedId: "",
+        followedName: "Hugo Moreno",
+        followedUsername: "hugomoreno",
+        followerId: "claudia_r",
+        followerName: "Claudia Romero",
+        followerUsername: "claudia_r",
+        followerImgUrl: "https://i.pravatar.cc/150?img=44"
+    },
+    {
+        followedId: "",
+        followedName: "Hugo Moreno",
+        followedUsername: "hugomoreno",
+        followerId: "alvarosanchez",
+        followerName: "Álvaro Sánchez",
+        followerUsername: "alvarosanchez",
+        followerImgUrl: "https://i.pravatar.cc/150?img=13"
+    },
+    {
+        followedId: "",
+        followedName: "Hugo Moreno",
+        followedUsername: "hugomoreno",
+        followerId: "elenatorres",
+        followerName: "Elena Torres",
+        followerUsername: "elenatorres",
+        followerImgUrl: "https://i.pravatar.cc/150?img=45"
+    },
+    {
+        followedId: "",
+        followedName: "Hugo Moreno",
+        followedUsername: "hugomoreno",
+        followerId: "marcoslopez",
+        followerName: "Marcos López",
+        followerUsername: "marcoslopez",
+        followerImgUrl: "https://i.pravatar.cc/150?img=14"
+    }
+];
