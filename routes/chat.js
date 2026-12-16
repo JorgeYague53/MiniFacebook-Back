@@ -36,6 +36,12 @@ router.post("/send-message", async (req, res) => {
 
 })
 
+router.post("/chats", async (req, res) => {
+    let db = req.app.locals.db
 
+    let response = await db.collection("chats").find({ $or: [{ user1Id: new ObjectId(req.body.user) }, { user2Id: new ObjectId(req.body.user) }] }).toArray()
+
+    res.send(response)
+})
 
 export default router
