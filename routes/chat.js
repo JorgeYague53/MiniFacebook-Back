@@ -7,7 +7,7 @@ const router = Router()
 router.post("/receive-message", async (req, res) => {
     let db = req.app.locals.db
 
-    let response = await db.collection("chat").find(
+    let response = await db.collection("messages").find(
         {
             $or: [
                 { sender: req.body.user1, receiver: req.body.user2 },
@@ -30,10 +30,8 @@ router.post("/send-message", async (req, res) => {
         "date": req.body.date
     }
 
-    let response = await db.collection("chat").insertOne(newMessage)
+    let response = await db.collection("messages").insertOne(newMessage)
 
     res.send(response)
 
 })
-
-export default router
