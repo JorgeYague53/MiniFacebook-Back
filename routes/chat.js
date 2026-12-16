@@ -35,3 +35,7 @@ router.post("/send-message", async (req, res) => {
     res.send(response)
 
 })
+
+
+
+export default router
