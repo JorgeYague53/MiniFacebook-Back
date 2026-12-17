@@ -36,22 +36,22 @@ router.post("/send-message", async (req, res) => {
 
 })
 
-// router.post("/chats", async (req, res) => {
-//     let db = req.app.locals.db
+router.post("/users", async (req, res) => {
+    let db = req.app.locals.db
     
-//     let chats = await db.collection("chats").find({ $or: [{ user1Id: new ObjectId(req.body.userId) }, { user2Id: new ObjectId(req.body.userId) }] }).toArray()
-//     console.log(chats);
+    let chats = await db.collection("chats").find({ $or: [{ user1Id: new ObjectId(req.body.userId) }, { user2Id: new ObjectId(req.body.userId) }] }).toArray()
+    console.log(chats);
 
-//     let contactsIds = chats.map(chat => {
-//         return chat.user1Id == req.body.userId ? {_id: chat.user2Id} : {_id: chat.user1Id}
-//     })
-//     console.log(contactsIds);
+    let contactsIds = chats.map(chat => {
+        return chat.user1Id == req.body.userId ? {_id: chat.user2Id} : {_id: chat.user1Id}
+    })
+    console.log(contactsIds);
     
+    //la collection habra que cambiarla a users
+    let response = await db.collection("followers").find({ $or: contactsIds}).toArray()
 
-//     let response = await db.collection("users").find({ $or: contactsIds}).toArray()
-
-//     res.send(response)
-// })
+    res.send(response)
+})
 
 
 
