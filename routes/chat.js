@@ -4,7 +4,7 @@ import bcrypt from "bcrypt"
 
 const router = Router()
 
-router.post("/receive-message", async (req, res) => {
+router.post("/messages", async (req, res) => {
     let db = req.app.locals.db
 
     let response = await db.collection("messages").find(
