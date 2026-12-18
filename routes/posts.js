@@ -52,4 +52,13 @@ router.delete("/delete", async (req, res) => {
     res.send(response)
 })
 
+router.get("/", async (req, res) => {
+    let db = req.app.locals.db
+    let userId = req.query.userId
+
+    let response = await db.collection("posts").find({ownerId: userId}).toArray()
+    
+    res.send(response)
+}) 
+
 export default router
