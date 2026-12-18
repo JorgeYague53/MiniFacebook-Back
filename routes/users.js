@@ -1,19 +1,14 @@
 import { Router } from "express"
 import { ObjectId } from "mongodb"
 
-
 const router = Router()
 
 router.post("/follow", async (req, res) => {
     let db = req.app.locals.db
     let newFollower = {
-                followedId: req.body.followedId,
-                followedName:  req.body.followedName,
-                followedUsername:  req.body.followedUsername, 
-                followerId:  req.body.followerId,
-                followerName:  req.body.followerName,
-                followerUsername:  req.body.followerUsername,
-                followerImgUrl:  req.body.followerImgUrl
+                user1Id: req.body.user1Id,              
+                user2Id:  req.body.user2Id,
+                followStatus: req.body.followStatus
             }
 
     let response = await db.collection("followers").insertOne(newFollower)
