@@ -5,7 +5,7 @@ import { ObjectId } from "mongodb"
 const router = Router()
 
 router.post("/follow", async (req, res) => {
-     let db = req.app.locals.db
+    let db = req.app.locals.db
     let newFollower = {
                 followedId: req.body.followedId,
                 followedName:  req.body.followedName,
