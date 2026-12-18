@@ -17,7 +17,6 @@ router.post("/create", async (req, res) => {
         ownerId: req.body.ownerId,
         postDate: req.body.postDate,
         content: {
-            imgUrl: req.body.content.imgUrl,
             text: req.body.content.text,
         }
     }    
