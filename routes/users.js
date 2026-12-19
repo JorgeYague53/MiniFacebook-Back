@@ -24,10 +24,27 @@ router.delete("/unfollow", async (req, res) => {
     res.send(response)
 })
 
-router.post("/followers", async (req, res) => {
+router.get("/followers", async (req, res) => {
     let db = req.app.locals.db
+    let selectedUserId = req.query.id
+    console.log(selectedUserId);
+    
 
-    let response = await db.collection("followers").find({followedUsername: req.body.followedUsername}).toArray()
+    let response = await db.collection("followers")
+    .find({ 
+        $or: [
+            {user1Id: selectedUserId, followStatus: "user2FollowsUser1" }, 
+            {user2Id: selectedUserId, followStatus: "user1FollowsUser2"},
+            {user1Id: selectedUserId, followStatus: "both"},
+            {user2Id: selectedUserId, followStatus: "both"}
+        ]
+    }).toArray()
+
+    // Los seguidores del user1 son:
+    // user2 + followStatus: "user2FollowsUser1" || user2 + followStatus: "both"
+
+    // Los seguidores del user2 son:
+    // user1 + followStatus: "user1FollowsUser2" || user1 + followStatus: "both"
 
     res.send(response)
 })
