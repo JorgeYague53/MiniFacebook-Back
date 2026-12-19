@@ -54,9 +54,9 @@ router.delete("/delete", async (req, res) => {
 
 router.get("/", async (req, res) => {
     let db = req.app.locals.db
-    let userId = req.query.userId
+    let userId = req.query.userId    
 
-    let response = await db.collection("posts").find({ownerId: userId}).toArray()
+    let response = await db.collection("posts").find({ownerId: userId}).sort({postDate: -1}).toArray()
     
     res.send(response)
 }) 
