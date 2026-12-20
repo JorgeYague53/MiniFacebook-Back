@@ -1,6 +1,6 @@
-import { Router } from "express"
-import { ObjectId } from "mongodb"
-import bcrypt from "bcrypt"
+import { Router } from "express" //herramienta de Express para crear y agrupar rutas.
+import { ObjectId } from "mongodb" //herramienta de MongoDB para representar identificadores de documentos.
+import bcrypt from "bcrypt" //mediante hashSync, coge la contraseña y genera un hash.
 
 
 const router = Router()
@@ -10,11 +10,10 @@ const router = Router()
 router.post("/sign-up", async (req, res) => {
     let db = req.app.locals.db
     let newUser = {
-        name: req.body.name,
         username:  req.body.username.toLowerCase(),
         email: req.body.email.toLowerCase(),
         password: bcrypt.hashSync(req.body.password, 10),  
-        profilePhotoURL: req.body.profilePhotoURL
+      
        }
 
     let response = await db.collection("users").insertOne(newUser)
@@ -43,6 +42,6 @@ router.post("/log-in", async (req, res) => {
     }
 })
 
-export default router
+export default router 
 
 // id test "6b19598adfcd1f10d442a747"
