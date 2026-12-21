@@ -33,7 +33,7 @@ router.post("/follow", async (req, res) => {
     res.send(response)
 })
 
-router.delete("/unfollow", async (req, res) => {
+router.post("/unfollow", async (req, res) => {
     let db = req.app.locals.db
     let response
 
