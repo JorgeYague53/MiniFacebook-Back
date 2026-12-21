@@ -35,8 +35,21 @@ router.post("/follow", async (req, res) => {
 
 router.delete("/unfollow", async (req, res) => {
     let db = req.app.locals.db
+    let response
 
-    let response = await db.collection("followers").deleteOne({ _id: new ObjectId(req.body._id) })
+    let alreadyExist = await db.collection("followers").findOne({
+        $or: [
+            { user1Id: req.body.user1Id, user2Id: req.body.user2Id }, 
+            { user2Id: req.body.user1Id, user1Id: req.body.user2Id }
+        ]
+    })
+
+    if (alreadyExist) {
+        let newFollowStatus = alreadyExist.followStatus.replace(req.body.user1Id, "")
+        response = await db.collection("followers").updateOne(
+            { _id: alreadyExist._id}, 
+            { $set: { followStatus: newFollowStatus} })
+    }
 
     res.send(response)
 })
