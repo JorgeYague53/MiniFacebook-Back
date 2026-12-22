@@ -90,14 +90,30 @@ router.get("/followers", async (req, res) => {
 router.get("/followings", async (req, res) => {
     let db = req.app.locals.db
     let selectedUserId = req.query.id
-
+    let response = []
     if (!selectedUserId) {
         return res.status(400).send({ error: "Falta el id" })
     }
 
-    let response = await db.collection("followers")
+    let followingsList = await db.collection("followers")
         .find({ followStatus: new RegExp(selectedUserId) })
         .toArray()
+
+    for (const following of followingsList) {
+        let followingUserInfo
+
+        if (following.user1Id == selectedUserId) {
+            followingUserInfo = await db.collection("users").findOne({ _id: new ObjectId(following.user2Id) })
+
+        }
+
+        if (following.user2Id == selectedUserId) {
+            followingUserInfo = await db.collection("users").findOne({ _id: new ObjectId(following.user1Id) })
+        }
+
+        response.push(followingUserInfo)
+
+    }
 
     res.send(response)
 })
