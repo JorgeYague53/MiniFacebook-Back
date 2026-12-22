@@ -118,6 +118,43 @@ router.get("/followings", async (req, res) => {
     res.send(response)
 })
 
+router.get("/mutuals", async (req, res) => {
+    let db = req.app.locals.db
+    let selectedUserId = req.query.id
+    let mutual =[]
+    let response = []
+    if (!selectedUserId) {
+        return res.status(400).send({ error: "Falta el id" })
+    }
+
+    let followingsList = await db.collection("followers")
+        .find({ followStatus: new RegExp(selectedUserId) })
+        .toArray()
+    followingsList.forEach(following => {
+        if (following.followStatus != selectedUserId) {
+            mutual.push(following)
+        }
+    })
+
+    for (const following of mutual) {
+        let followingUserInfo
+
+        if (following.user1Id == selectedUserId) {
+            followingUserInfo = await db.collection("users").findOne({ _id: new ObjectId(following.user2Id) })
+
+        }
+
+        if (following.user2Id == selectedUserId) {
+            followingUserInfo = await db.collection("users").findOne({ _id: new ObjectId(following.user1Id) })
+        }
+
+        response.push(followingUserInfo)
+
+    }
+
+    res.send(response)
+})
+
 router.get("/search", async (req, res) => {
     let db = req.app.locals.db
     let response = await db.collection("users").find({ $or: [{ username: { $regex: req.query.username, $options: "i" } }, { name: { $regex: req.query.username, $options: "i" } }] }).toArray()
