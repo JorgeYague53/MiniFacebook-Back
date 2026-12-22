@@ -39,7 +39,7 @@ router.post("/unfollow", async (req, res) => {
 
     let alreadyExist = await db.collection("followers").findOne({
         $or: [
-            { user1Id: req.body.user1Id, user2Id: req.body.user2Id }, 
+            { user1Id: req.body.user1Id, user2Id: req.body.user2Id },
             { user2Id: req.body.user1Id, user1Id: req.body.user2Id }
         ]
     })
@@ -47,8 +47,8 @@ router.post("/unfollow", async (req, res) => {
     if (alreadyExist) {
         let newFollowStatus = alreadyExist.followStatus.replace(req.body.user1Id, "")
         response = await db.collection("followers").updateOne(
-            { _id: alreadyExist._id}, 
-            { $set: { followStatus: newFollowStatus} })
+            { _id: alreadyExist._id },
+            { $set: { followStatus: newFollowStatus } })
     }
 
     res.send(response)
@@ -57,10 +57,9 @@ router.post("/unfollow", async (req, res) => {
 router.get("/followers", async (req, res) => {
     let db = req.app.locals.db
     let selectedUserId = req.query.id
-    console.log(selectedUserId);
+    let response = []
 
-
-    let response = await db.collection("followers")
+    let followersList = await db.collection("followers")
         .find({
             $or: [
                 { user1Id: selectedUserId, followStatus: { $ne: selectedUserId } },
@@ -68,11 +67,22 @@ router.get("/followers", async (req, res) => {
             ]
         }).toArray()
 
-    // Los seguidores del user1 son:
-    // user2 + followStatus: "user2FollowsUser1" || user2 + followStatus: "both"
 
-    // Los seguidores del user2 son:
-    // user1 + followStatus: "user1FollowsUser2" || user1 + followStatus: "both"
+    for (const follower of followersList) {
+        let followerUserInfo
+
+        if (follower.user1Id == selectedUserId) {
+            followerUserInfo = await db.collection("users").findOne({ _id: new ObjectId(follower.user2Id) })
+
+        }
+
+        if (follower.user2Id == selectedUserId) {
+            followerUserInfo = await db.collection("users").findOne({ _id: new ObjectId(follower.user1Id) })
+        }
+
+        response.push(followerUserInfo)
+
+    }
 
     res.send(response)
 })
