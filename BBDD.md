@@ -6,6 +6,7 @@ let usuarios = [
         email: "",
         password: "",
         profilePhotoURL: "",
+        _id
     }
 ]
 
@@ -14,7 +15,6 @@ let posts = [
         ownerId: "",
         postDate: "",
         content: {
-            img: "",
             text: "",
         } 
     }
@@ -51,5 +51,12 @@ let messages = [
         receiver: ,
         message: ,
         date: 
+    }
+]
+let chats = [
+    {
+        user1Id : ,
+        user2Id : ,
+        _id :
     }
 ]

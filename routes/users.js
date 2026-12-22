@@ -57,7 +57,6 @@ router.post("/unfollow", async (req, res) => {
 router.get("/followers", async (req, res) => {
     let db = req.app.locals.db
     let selectedUserId = req.query.id
-    console.log(selectedUserId);
 
 
     let response = await db.collection("followers")
@@ -68,19 +67,20 @@ router.get("/followers", async (req, res) => {
             ]
         }).toArray()
 
-    // Los seguidores del user1 son:
-    // user2 + followStatus: "user2FollowsUser1" || user2 + followStatus: "both"
-
-    // Los seguidores del user2 son:
-    // user1 + followStatus: "user1FollowsUser2" || user1 + followStatus: "both"
-
     res.send(response)
 })
 
-router.post("/followings", async (req, res) => {
+router.get("/followings", async (req, res) => {
     let db = req.app.locals.db
+    let selectedUserId = req.query.id
 
-    let response = await db.collection("followers").find({ followerUsername: req.body.followerUsername }).toArray()
+    if (!selectedUserId) {
+        return res.status(400).send({ error: "Falta el id" })
+    }
+
+    let response = await db.collection("followers")
+        .find({ followStatus: new RegExp(selectedUserId) })
+        .toArray()
 
     res.send(response)
 })
