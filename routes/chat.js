@@ -10,12 +10,12 @@ router.post("/messages", async (req, res) => {
     let response = await db.collection("messages").find(
         {
             $or: [
-                { sender: req.body.user1, receiver: req.body.user2 },
-                { sender: req.body.user2, receiver: req.body.user1 }
+                { sender: req.body.user1Id, receiver: req.body.user2Id },
+                { sender: req.body.user2Id, receiver: req.body.user1Id }
             ]
 
         }).toArray()
-
+    
     res.send(response)
 })
 
