@@ -87,10 +87,17 @@ router.get("/followers", async (req, res) => {
     res.send(response)
 })
 
-router.post("/followings", async (req, res) => {
+router.get("/followings", async (req, res) => {
     let db = req.app.locals.db
+    let selectedUserId = req.query.id
 
-    let response = await db.collection("followers").find({ followerUsername: req.body.followerUsername }).toArray()
+    if (!selectedUserId) {
+        return res.status(400).send({ error: "Falta el id" })
+    }
+
+    let response = await db.collection("followers")
+        .find({ followStatus: new RegExp(selectedUserId) })
+        .toArray()
 
     res.send(response)
 })
